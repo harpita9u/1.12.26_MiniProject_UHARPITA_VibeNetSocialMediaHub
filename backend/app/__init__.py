@@ -20,10 +20,18 @@ def create_app(config_class=Config) -> Flask:
     app.config.from_object(config_class)
 
     CORS(
-        app,
-        resources={r"/api/*": {"origins": [app.config["FRONTEND_URL"], "http://localhost:5173", "http://127.0.0.1:5173"]}},
-        supports_credentials=True,
-    )
+    app,
+    resources={
+        r"/*": {
+            "origins": [
+                app.config["FRONTEND_URL"],
+                "http://localhost:5173",
+                "http://127.0.0.1:5173"
+            ]
+        }
+    },
+    supports_credentials=True,
+)
 
     limiter.init_app(app)
     register_error_handlers(app)
