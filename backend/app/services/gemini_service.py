@@ -13,10 +13,14 @@ def generate_with_gemini(prompt: str, system_instruction: str = "", temperature:
         raise AppError("Gemini API key is not configured", 503, "GEMINI_NOT_CONFIGURED")
 
     try:
+        import httpx
         from google import genai
         from google.genai import types
 
-        client = genai.Client(api_key=api_key)
+        client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(timeout=15000),
+        )
         config = types.GenerateContentConfig(
             temperature=temperature,
             max_output_tokens=max_tokens,
@@ -33,6 +37,9 @@ def generate_with_gemini(prompt: str, system_instruction: str = "", temperature:
         return {"text": text, "provider": "gemini", "model": model}
     except AppError:
         raise
+    except (TimeoutError, httpx.TimeoutException) as exc:
+        logger.warning("Gemini API request timed out: %s", exc)
+        raise AppError("Gemini provider timed out after 15s", 504, "GEMINI_TIMEOUT")
     except Exception as exc:
         logger.warning("Gemini API call failed: %s", exc)
         raise AppError(f"Gemini provider error: {exc}", 502, "GEMINI_ERROR")

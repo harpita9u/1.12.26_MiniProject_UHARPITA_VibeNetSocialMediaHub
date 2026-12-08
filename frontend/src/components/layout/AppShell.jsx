@@ -22,6 +22,7 @@ import {
   Menu,
   X,
   ShieldAlert,
+  Info,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
@@ -41,6 +42,7 @@ const NAV_ITEMS = [
   { to: '/insights', label: 'Creator Insights', icon: BarChart3 },
   { to: '/profile', label: 'Profile', icon: User },
   { to: '/settings', label: 'Settings', icon: Settings },
+  { to: '/about', label: 'About', icon: Info },
 ];
 
 export default function AppShell({ children, onThoughtCreated }) {

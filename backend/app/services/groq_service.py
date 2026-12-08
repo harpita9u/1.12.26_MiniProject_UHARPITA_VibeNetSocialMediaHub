@@ -13,9 +13,10 @@ def generate_with_groq(prompt: str, system_instruction: str = "", temperature: f
         raise AppError("Groq API key is not configured", 503, "GROQ_NOT_CONFIGURED")
 
     try:
-        from groq import Groq
+        import httpx
+        from groq import APITimeoutError, Groq
 
-        client = Groq(api_key=api_key)
+        client = Groq(api_key=api_key, timeout=15.0)
         messages = []
         if system_instruction:
             messages.append({"role": "system", "content": system_instruction})
@@ -33,6 +34,9 @@ def generate_with_groq(prompt: str, system_instruction: str = "", temperature: f
         return {"text": text, "provider": "groq", "model": model}
     except AppError:
         raise
+    except (APITimeoutError, TimeoutError, httpx.TimeoutException) as exc:
+        logger.warning("Groq API request timed out: %s", exc)
+        raise AppError("Groq provider timed out after 15s", 504, "GROQ_TIMEOUT")
     except Exception as exc:
         logger.warning("Groq API call failed: %s", exc)
         raise AppError(f"Groq provider error: {exc}", 502, "GROQ_ERROR")

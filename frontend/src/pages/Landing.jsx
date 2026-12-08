@@ -29,6 +29,9 @@ export default function Landing() {
           <span className="font-display font-bold text-xl vibe-gradient-text">VibeNet</span>
         </div>
         <div className="flex items-center gap-3">
+          <Link to="/about" className="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-white">
+            About
+          </Link>
           <button
             onClick={toggleTheme}
             className="p-2.5 rounded-xl bg-white/80 dark:bg-vibe-surface border border-slate-200 dark:border-vibe-border hover:border-indigo-500/50 transition"

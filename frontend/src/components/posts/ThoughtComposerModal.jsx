@@ -57,11 +57,15 @@ export default function ThoughtComposerModal({ onClose, onCreated, parentPost = 
     }
     setAiLoading(true);
     try {
-      const { data } = await api.post('/ai/generate-post', {
-        idea: aiIdea,
-        tone: aiTone,
-        provider: aiProvider,
-      });
+      const { data } = await api.post(
+        '/ai/generate-post',
+        {
+          idea: aiIdea,
+          tone: aiTone,
+          provider: aiProvider,
+        },
+        { timeout: 60000 }
+      );
       setAiPreview(data.generated);
     } catch (err) {
       showToast(err.message, 'error');
